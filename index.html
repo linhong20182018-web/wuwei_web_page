@@ -703,7 +703,7 @@
                 cartNotesPlaceholder: "Ej. Cubiertos, sin picante, alergias...",
                 btnConfirmReserve: "Reservar",
                 btnReservingLoading: "Registrando...",
-                reserveSuccessTitle: "¡Reserva confirmada en el calendario!",
+                reserveSuccessTitle: "¡Reserva confirmada!",
                 categoriesTitle: "Grupos de platos",
                 indexBtn: "Índice",
                 viewCartBtn: "Ver carrito",
@@ -767,7 +767,7 @@
                 cartNotesPlaceholder: "E.g. Cutlery, no spicy, allergies...",
                 btnConfirmReserve: "Reserve",
                 btnReservingLoading: "Booking...",
-                reserveSuccessTitle: "Reservation registered on calendar!",
+                reserveSuccessTitle: "Reservation registered!",
                 categoriesTitle: "Dish categories",
                 indexBtn: "Categories",
                 viewCartBtn: "View cart",
@@ -831,7 +831,7 @@
                 cartNotesPlaceholder: "Ex. Couverts, sans piment, allergies...",
                 btnConfirmReserve: "Réserver",
                 btnReservingLoading: "Enregistrement...",
-                reserveSuccessTitle: "Réservation enregistrée !",
+                reserveSuccessTitle: "Réservation enregistrée!",
                 categoriesTitle: "Catégories de plats",
                 indexBtn: "Index",
                 viewCartBtn: "Voir panier",
@@ -2133,11 +2133,10 @@
                 const feedbackBox = document.getElementById('reservation-feedback');
                 const feedbackDetails = document.getElementById('reservation-feedback-details');
                 feedbackDetails.innerHTML = `
-                    <strong>Evento:</strong> Reserva de ${nombre} y ${personas}P<br>
-                    <strong>Fecha y franja:</strong> ${fechaDisplay} de ${hora} a ${endHh}:${endMm} (30 min)<br>
-                    <strong>Teléfono:</strong> ${telefono}<br>
-                    ${notas ? `<strong>Notas:</strong> ${notas}<br>` : ''}
-                    <strong>Recordatorio:</strong> Configurado a 1 semana de antelación.
+                    <span class="inline-flex items-center gap-1.5">
+                        <svg class="w-5 h-5 shrink-0 text-emerald-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span>${fechaDisplay} ${hora}</span>
+                    </span><br>            
                 `;
                 feedbackBox.classList.remove('hidden');
                 document.getElementById('reservation-form').reset();
