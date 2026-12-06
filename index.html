@@ -13,7 +13,7 @@
     <meta property="og:site_name" content="WUWEI 五味">
     <meta property="og:title" content="WUWEI 五味 — Restaurante Asiático">
     <meta property="og:description" content="Descubre nuestra carta, pide comida para llevar o reserva tu mesa de forma rápida y sencilla.">
-    <meta property="og:image" content="Imagenes/Portada1.jpg">
+    <meta property="og:image" content="https://github.com/linhong20182018-web/wuwei_web_page/blob/main/Imagenes/TarjetaDeVista.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -362,6 +362,12 @@
                 </div>
 
                 <form id="reservation-form" onsubmit="handleReservationSubmit(event)" class="space-y-4">
+                    <!-- Campo trampa anti-spam (invisible para usuarios reales) -->
+                    <div class="hidden" aria-hidden="true">
+                        <label for="res-website">Sitio web</label>
+                        <input type="text" id="res-website" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+                    
                     <!-- Número de personas (rellenable que solo admite números enteros positivos) -->
                     <div>
                         <label for="res-guests" data-i18n="fieldGuests" class="block text-sm font-semibold text-stone-800 mb-1.5">Número de personas</label>
@@ -2029,6 +2035,11 @@
 
         async function handleReservationSubmit(event) {
             event.preventDefault();
+
+            const honeypot = document.getElementById('res-website')?.value || '';
+            if (honeypot.trim() !== '') {
+                return;
+            }
 
             const guestsRaw = document.getElementById('res-guests').value.replace(/[^0-9]/g, '');
             const personas = parseInt(guestsRaw, 10);
