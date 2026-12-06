@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="160" height="160" style="color: #0DAA95;">
+  <!-- 贝壳主体外轮廓 -->
+  <path d="M12 2.5C6.2 2.5 2.2 6.3 2.2 11.2c0 4.8 4.2 8.3 9.8 8.3s9.8-3.5 9.8-8.3C21.8 6.3 17.8 2.5 12 2.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+  <!-- 底部圆角底座 -->
+  <path d="M5.6 17v1.8c0 1.5 1.2 2.7 2.7 2.7h7.4c1.5 0 2.7-1.2 2.7-2.7V17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- 内部 5 条放射状贝壳纹路 -->
+  <path d="M12 6v10M7.2 8.2c.8 3.2 1.8 5.8 3.2 8M16.8 8.2c-.8 3.2-1.8 5.8-3.2 8M4.2 11.5c1 2.2 2.4 3.8 4.2 5M19.8 11.5c-1 2.2-2.4 3.8-4.2 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+</svg>
