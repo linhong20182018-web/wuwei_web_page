@@ -10,11 +10,60 @@
     <!-- Vista previa al compartir enlace (WhatsApp, Instagram, Facebook) -->
     <meta name="description" content="Restaurante asiático WUWEI (五味). Consulta nuestra carta, haz tu pedido para llevar o reserva mesa online.">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="WUWEI 五味">
-    <meta property="og:title" content="WUWEI 五味 — Restaurante Asiático">
+    <meta property="og:site_name" content="五味 WUWEI">
+    <meta property="og:title" content="五味 WUWEI — Restaurante Asiático">
     <meta property="og:description" content="Descubre nuestra carta, pide comida para llevar o reserva tu mesa de forma rápida y sencilla.">
     <meta property="og:image" content="https://wuwei-guadalmina.github.io/Imagenes/TarjetaDeVista.jpg">
     <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Datos estructurados Schema.org (Restaurant) para SEO local en Google -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "五味 WUWEI",
+      "alternateName": "Wuwei Restaurante Asiático",
+      "image": "https://wuwei-guadalmina.github.io/Imagenes/TarjetaDeVista.jpg",
+      "url": "https://wuwei-guadalmina.github.io/",
+      "telephone": "+34690284370",
+      "servesCuisine": ["Asiática", "China", "Tailandesa", "Dim Sum"],
+      "priceRange": "€€",
+      "acceptsReservations": "True",
+      "hasMenu": "https://wuwei-guadalmina.github.io/#carta",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Centro Comercial Guadalmina III, local 5",
+        "addressLocality": "San Pedro Alcántara",
+        "addressRegion": "Málaga",
+        "postalCode": "29670",
+        "addressCountry": "ES"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 36.4765,
+        "longitude": -5.0028
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "13:00",
+          "closes": "23:00"
+        }
+      ],
+      "sameAs": [
+        "https://maps.app.goo.gl/gZ79fgW3HKWKPx4XA"
+      ]
+    }
+    </script>
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -307,18 +356,25 @@
                 </button>
             </div>
 
-            <!-- Leyenda visual de Alérgenos -->
-            <div class="bg-white rounded-2xl p-4 border border-stone-200">
+            <!-- Filtro y Leyenda visual de Alérgenos -->
+            <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-2xs">
                 <details class="group">
                     <summary class="flex items-center justify-between cursor-pointer list-none text-sm font-semibold text-stone-800">
                         <span class="flex items-center gap-2">
-                            <span class="w-2 h-2 rounded-full bg-wuwei-gold"></span>
-                            <span data-i18n="allergenLegendTitle">Guía de iconos de alérgenos (Pulsa para ver)</span>
+                            <span class="w-2 h-2 rounded-full bg-wuwei-red"></span>
+                            <span data-i18n="allergenFilterTitle">Filtrar por alérgenos (Excluir)</span>
+                            <span id="carta-allergen-active-badge" class="hidden px-2 py-0.5 rounded-full bg-wuwei-red text-white text-[11px] font-bold">0</span>
                         </span>
                         <svg class="w-4 h-4 text-stone-500 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                     </summary>
-                    <div id="allergen-legend-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 pt-4 mt-3 border-t border-stone-100">
-                        <!-- Renderizado dinámico -->
+                    <div class="pt-4 mt-3 border-t border-stone-100 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <p data-i18n="allergenFilterHint" class="text-xs text-stone-500">Selecciona los alérgenos que deseas evitar:</p>
+                            <button type="button" onclick="clearAllergenFilter()" id="carta-allergen-clear-btn" class="hidden text-xs font-bold text-wuwei-red hover:underline" data-i18n="clearFilterBtn">Limpiar filtro</button>
+                        </div>
+                        <div id="carta-allergen-filter-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
+                            <!-- Renderizado dinámico -->
+                        </div>
                     </div>
                 </details>
             </div>
@@ -344,6 +400,29 @@
                         Añade tus platos al carrito y pulsa Confirmar para enviar tu comanda directamente por WhatsApp y recogerla en Centro Comercial Guadalmina III, local 5.
                     </p>
                 </div>
+            </div>
+
+            <!-- Filtro de Alérgenos en Para Llevar -->
+            <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-2xs">
+                <details class="group">
+                    <summary class="flex items-center justify-between cursor-pointer list-none text-sm font-semibold text-stone-800">
+                        <span class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-wuwei-red"></span>
+                            <span data-i18n="allergenFilterTitle">Filtrar por alérgenos (Excluir)</span>
+                            <span id="takeaway-allergen-active-badge" class="hidden px-2 py-0.5 rounded-full bg-wuwei-red text-white text-[11px] font-bold">0</span>
+                        </span>
+                        <svg class="w-4 h-4 text-stone-500 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </summary>
+                    <div class="pt-4 mt-3 border-t border-stone-100 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <p data-i18n="allergenFilterHint" class="text-xs text-stone-500">Selecciona los alérgenos que deseas evitar:</p>
+                            <button type="button" onclick="clearAllergenFilter()" id="takeaway-allergen-clear-btn" class="hidden text-xs font-bold text-wuwei-red hover:underline" data-i18n="clearFilterBtn">Limpiar filtro</button>
+                        </div>
+                        <div id="takeaway-allergen-filter-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
+                            <!-- Renderizado dinámico -->
+                        </div>
+                    </div>
+                </details>
             </div>
 
             <!-- Listado de platos (Formato estricto: 1 plato por línea, imagen izq, nombre negro, descripción gris más pequeña) -->
@@ -497,26 +576,25 @@
                             </div>
 
                             <!-- Número de teléfono (solo dígitos) -->
-                                    <input
-                                        type="tel"
-                                        id="res-phone"
-                                        inputmode="numeric"
-                                        pattern="[0-9]{6,15}"
-                                        minlength="6"
-                                        maxlength="15"
-                                        oninput="this.value = this.value.replace(/[^0-9]/g, '')"
-                                        required
-                                        placeholder="600123456"
-                                        class="flex-1 min-w-0 px-4 py-3 rounded-xl bg-stone-50 border border-stone-300 text-stone-900 font-medium focus:outline-none focus:border-wuwei-red focus:bg-white transition-colors">
-                                </div>
-                            </div>  
-                            
-                            <!-- Notas o peticiones especiales -->
-                            <div>
-                                <label for="res-notes" data-i18n="fieldNotes" class="block text-sm font-semibold text-stone-800 mb-1.5">Notas (opcional)</label>
-                                <textarea id="res-notes" rows="2" data-i18n-placeholder="fieldNotesPlaceholder" placeholder="Ej. Carrito de bebé, trona, alergias o preferencia de mesa..." class="w-full px-4 py-2.5 rounded-xl bg-stone-50 border border-stone-300 text-stone-900 text-sm focus:outline-none focus:border-wuwei-red focus:bg-white transition-colors resize-none"></textarea>
-                            </div>
+                            <input
+                                type="tel"
+                                id="res-phone"
+                                inputmode="numeric"
+                                pattern="[0-9]{6,15}"
+                                minlength="6"
+                                maxlength="15"
+                                oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                                required
+                                placeholder="600123456"
+                                class="flex-1 min-w-0 px-4 py-3 rounded-xl bg-stone-50 border border-stone-300 text-stone-900 font-medium focus:outline-none focus:border-wuwei-red focus:bg-white transition-colors">
                         </div>
+                    </div>  
+                            
+                    <!-- Notas o peticiones especiales -->
+                    <div>
+                        <label for="res-notes" data-i18n="fieldNotes" class="block text-sm font-semibold text-stone-800 mb-1.5">Notas (opcional)</label>
+                        <textarea id="res-notes" rows="2" data-i18n-placeholder="fieldNotesPlaceholder" placeholder="Ej. Carrito de bebé, trona, alergias o preferencia de mesa..." class="w-full px-4 py-2.5 rounded-xl bg-stone-50 border border-stone-300 text-stone-900 text-sm focus:outline-none focus:border-wuwei-red focus:bg-white transition-colors resize-none"></textarea>
+                    </div>
 
                     <!-- Botón de confirmación (Reservar) -->
                     <div class="pt-2">
@@ -585,7 +663,7 @@
          BARRA FLOTANTE INFERIOR IZQUIERDA DE CARRITO (Solo en "Para llevar")
     ====================================================================== -->
     <div id="floating-cart-bar" class="hidden fixed bottom-5 left-4 z-40">
-        <button onclick="openCartModal()" class="flex items-center gap-3 px-4 py-3 rounded-full bg-wuwei-red hover:bg-wuwei-redDark text-white font-bold text-sm shadow-xl border border-red-400/30 transition-all active:scale-95">
+        <button id="floating-cart-btn" onclick="openCartModal()" class="flex items-center gap-3 px-4 py-3 rounded-full bg-wuwei-red hover:bg-wuwei-redDark text-white font-bold text-sm shadow-xl border border-red-400/30 transition-transform duration-150 active:scale-95">
             <div class="relative">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
                 <span id="cart-badge-count" class="absolute -top-2 -right-2.5 w-5 h-5 rounded-full bg-white text-wuwei-red text-[11px] font-extrabold flex items-center justify-center shadow-xs">0</span>
@@ -681,7 +759,10 @@
                 menuTitle: "Nuestra Carta",
                 menuSubtitle: "Consulta todos nuestros platos, variantes e información de alérgenos.",
                 goOrderTakeaway: "Hacer pedido para recoger",
-                allergenLegendTitle: "Guía de iconos de alérgenos (Pulsa para ver)",
+                allergenFilterTitle: "Filtrar por alérgenos (Excluir)",
+                allergenFilterHint: "Selecciona los alérgenos que deseas evitar:",
+                clearFilterBtn: "Limpiar filtro",
+                noDishesAllergenMsg: "No hay platos disponibles sin los alérgenos seleccionados.",
                 takeawayTitle: "Pedidos Para Llevar (Solo Recogida en Local)",
                 takeawayNotice: "Añade tus platos al carrito y pulsa Confirmar para enviar tu comanda directamente por WhatsApp y recogerla en Centro Comercial Guadalmina III, local 5.",
                 reserveTitle: "Reservar Mesa",
@@ -745,7 +826,10 @@
                 menuTitle: "Our Menu",
                 menuSubtitle: "Explore all our dishes, options, and allergen information.",
                 goOrderTakeaway: "Order for pickup",
-                allergenLegendTitle: "Allergen icon guide (Tap to view)",
+                allergenFilterTitle: "Filter by allergens (Exclude)",
+                allergenFilterHint: "Select the allergens you want to avoid:",
+                clearFilterBtn: "Clear filter",
+                noDishesAllergenMsg: "No dishes available without the selected allergens.",
                 takeawayTitle: "Takeaway Orders (Pickup Only)",
                 takeawayNotice: "Add your dishes to the cart and press Confirm to send your order via WhatsApp for pickup at Centro Comercial Guadalmina III, local 5.",
                 reserveTitle: "Book a Table",
@@ -809,7 +893,10 @@
                 menuTitle: "Notre Carte",
                 menuSubtitle: "Découvrez tous nos plats, variantes et informations sur les allergènes.",
                 goOrderTakeaway: "Commander à emporter",
-                allergenLegendTitle: "Guide des icônes d'allergènes (Appuyez pour voir)",
+                allergenFilterTitle: "Filtrer par allergènes (Exclure)",
+                allergenFilterHint: "Sélectionnez les allergènes à éviter :",
+                clearFilterBtn: "Effacer le filtre",
+                noDishesAllergenMsg: "Aucun plat disponible sans les allergènes sélectionnés.",
                 takeawayTitle: "Commandes à Emporter (Retrait sur place uniquement)",
                 takeawayNotice: "Ajoutez vos plats au panier et appuyez sur Confirmer pour envoyer votre commande par WhatsApp et la récupérer à Guadalmina III, local 5.",
                 reserveTitle: "Réserver une Table",
@@ -873,7 +960,10 @@
                 menuTitle: "餐厅菜单",
                 menuSubtitle: "浏览全部菜品、份量选择及过敏原信息。",
                 goOrderTakeaway: "前往外带点餐",
-                allergenLegendTitle: "过敏原图标指南（点击展开）",
+                allergenFilterTitle: "按过敏原筛选（排除）",
+                allergenFilterHint: "请选择您需要避免的过敏原：",
+                clearFilterBtn: "清除筛选",
+                noDishesAllergenMsg: "没有符合当前过敏原筛选条件的菜品。",
                 takeawayTitle: "外带点餐（仅限到店自取）",
                 takeawayNotice: "将菜品加入购物车并点击确认，系统将自动通过 WhatsApp 发送订单至餐厅，请前往 Guadalmina III, local 5 自取。",
                 reserveTitle: "预订餐桌",
@@ -950,17 +1040,77 @@
             }).join('') + `</div>`;
         }
 
+        let excludedAllergens = new Set();
+
+        function toggleAllergenFilter(id) {
+            const numId = Number(id);
+            if (excludedAllergens.has(numId)) {
+                excludedAllergens.delete(numId);
+            } else {
+                excludedAllergens.add(numId);
+            }
+            renderAllMenus();
+            refreshAllItemLineActions();
+        }
+
+        function clearAllergenFilter() {
+            excludedAllergens.clear();
+            renderAllMenus();
+            refreshAllItemLineActions();
+        }
+
+        function getFilteredMenuCategories() {
+            if (excludedAllergens.size === 0) return MENU_CATEGORIES;
+            return MENU_CATEGORIES
+                .map(cat => ({
+                    ...cat,
+                    items: cat.items.filter(item =>
+                        !(item.allergens || []).some(aId => excludedAllergens.has(aId))
+                    )
+                }))
+                .filter(cat => cat.items.length > 0);
+        }
+
         function renderAllergenLegend() {
-            const grid = document.getElementById('allergen-legend-grid');
-            if (!grid) return;
-            grid.innerHTML = Object.entries(ALLERGENS).map(([id, a]) => `
-                <div class="flex items-center gap-2 p-1.5 rounded-lg bg-stone-50 border border-stone-100">
-                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white border shrink-0" style="color: ${a.color}; border-color: ${a.color}40;">
-                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24">${a.svg}</svg>
-                    </span>
-                    <span class="text-xs font-medium text-stone-700">${a.name[currentLang] || a.name.es}</span>
-                </div>
-            `).join('');
+            const grids = [
+                document.getElementById('carta-allergen-filter-grid'),
+                document.getElementById('takeaway-allergen-filter-grid')
+            ];
+
+            const count = excludedAllergens.size;
+            ['carta', 'takeaway'].forEach(prefix => {
+                const badge = document.getElementById(`${prefix}-allergen-active-badge`);
+                const clearBtn = document.getElementById(`${prefix}-allergen-clear-btn`);
+                if (badge) {
+                    badge.textContent = count;
+                    badge.classList.toggle('hidden', count === 0);
+                }
+                if (clearBtn) {
+                    clearBtn.classList.toggle('hidden', count === 0);
+                }
+            });
+
+            const buttonsHtml = Object.entries(ALLERGENS).map(([id, a]) => {
+                const isExcluded = excludedAllergens.has(Number(id));
+                const activeClasses = isExcluded
+                    ? 'bg-red-50 border-wuwei-red text-wuwei-red font-bold ring-1 ring-wuwei-red'
+                    : 'bg-stone-50 border-stone-200/80 text-stone-700 font-medium hover:bg-stone-100';
+
+                return `
+                    <button type="button" onclick="toggleAllergenFilter(${id})" aria-pressed="${isExcluded}"
+                        class="flex items-center gap-2 p-2 rounded-xl border text-left transition-all ${activeClasses}">
+                        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white border shrink-0" style="color: ${a.color}; border-color: ${a.color}40;">
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24">${a.svg}</svg>
+                        </span>
+                        <span class="text-xs leading-tight flex-1 truncate">${a.name[currentLang] || a.name.es}</span>
+                        ${isExcluded ? `<span class="text-[10px] font-extrabold uppercase shrink-0">✕</span>` : ''}
+                    </button>
+                `;
+            }).join('');
+
+            grids.forEach(grid => {
+                if (grid) grid.innerHTML = buttonsHtml;
+            });
         }
 
         // -----------------------------------------------------------------
@@ -1528,7 +1678,8 @@
         function renderCategoryDropdown() {
             const container = document.getElementById('category-links-container');
             if (!container) return;
-            container.innerHTML = MENU_CATEGORIES.map(cat => `
+            const categories = getFilteredMenuCategories();
+            container.innerHTML = categories.map(cat => `
                 <button onclick="scrollToCategory('${cat.id}')" class="w-full text-left px-4 py-2.5 text-sm font-medium text-stone-700 hover:bg-stone-50 hover:text-wuwei-red transition-colors flex items-center justify-between">
                     <span>${cat.title[currentLang] || cat.title.es}</span>
                     <span class="text-xs text-stone-400">→</span>
@@ -1544,7 +1695,12 @@
         function renderCartaView() {
             const container = document.getElementById('carta-container');
             if (!container) return;
-            container.innerHTML = MENU_CATEGORIES.map(cat => `
+            const categories = getFilteredMenuCategories();
+            if (categories.length === 0) {
+                container.innerHTML = `<div class="bg-white rounded-2xl p-8 border border-stone-200 text-center text-sm text-stone-500">${I18N[currentLang].noDishesAllergenMsg}</div>`;
+                return;
+            }
+            container.innerHTML = categories.map(cat => `
                 <div id="carta-${cat.id}" class="scroll-mt-24 space-y-3">
                     <div class="flex items-center gap-3 border-b-2 border-wuwei-red/20 pb-2">
                         <h3 class="font-serif text-xl sm:text-2xl font-bold text-stone-900">${cat.title[currentLang] || cat.title.es}</h3>
@@ -1593,7 +1749,12 @@
         function renderTakeawayView() {
             const container = document.getElementById('takeaway-container');
             if (!container) return;
-            container.innerHTML = MENU_CATEGORIES.map(cat => `
+            const categories = getFilteredMenuCategories();
+            if (categories.length === 0) {
+                container.innerHTML = `<div class="bg-white rounded-2xl p-8 border border-stone-200 text-center text-sm text-stone-500">${I18N[currentLang].noDishesAllergenMsg}</div>`;
+                return;
+            }
+            container.innerHTML = categories.map(cat => `
                 <div id="takeaway-${cat.id}" class="scroll-mt-24 space-y-3">
                     <div class="flex items-center gap-3 border-b-2 border-wuwei-red/20 pb-2">
                         <h3 class="font-serif text-xl sm:text-2xl font-bold text-stone-900">${cat.title[currentLang] || cat.title.es}</h3>
@@ -1655,7 +1816,7 @@
 
             if (qty <= 0) {
                 return `
-                    <button type="button" onclick="addToCart('${itemId}')" class="inline-flex items-center gap-1 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-wuwei-red hover:bg-wuwei-redDark active:scale-95 text-white text-xs font-bold shadow-xs transition-all">
+                    <button type="button" onclick="addToCart('${itemId}')" class="h-8 inline-flex items-center justify-center gap-1 px-3.5 rounded-xl bg-wuwei-red hover:bg-wuwei-redDark active:scale-95 text-white text-xs font-bold shadow-xs border border-transparent transition-all">
                         <span>+</span>
                         <span>${I18N[currentLang].addBtn}</span>
                     </button>
@@ -1663,10 +1824,10 @@
             }
 
             return `
-                <div class="inline-flex items-center bg-stone-900 text-white rounded-xl shadow-xs overflow-hidden border border-stone-800">
-                    <button type="button" onclick="changeItemLineQty('${itemId}', -1)" class="w-8 h-8 flex items-center justify-center hover:bg-stone-700 active:bg-stone-600 font-bold text-sm transition-colors" aria-label="Disminuir cantidad">−</button>
+                <div class="h-8 inline-flex items-center bg-stone-900 text-white rounded-xl shadow-xs overflow-hidden border border-stone-800">
+                    <button type="button" onclick="changeItemLineQty('${itemId}', -1)" class="w-8 h-full flex items-center justify-center hover:bg-stone-700 active:bg-stone-600 font-bold text-sm transition-colors" aria-label="Disminuir cantidad">−</button>
                     <span class="min-w-[1.75rem] text-center text-xs font-extrabold select-none">${qty}</span>
-                    <button type="button" onclick="changeItemLineQty('${itemId}', 1)" class="w-8 h-8 flex items-center justify-center hover:bg-wuwei-red active:bg-wuwei-redDark font-bold text-sm transition-colors" aria-label="Aumentar cantidad">+</button>
+                    <button type="button" onclick="changeItemLineQty('${itemId}', 1)" class="w-8 h-full flex items-center justify-center hover:bg-wuwei-red active:bg-wuwei-redDark font-bold text-sm transition-colors" aria-label="Aumentar cantidad">+</button>
                 </div>
             `;
         }
@@ -1718,7 +1879,51 @@
         // -----------------------------------------------------------------
         // 5. CARRITO DE COMPRA & ENVÍO A WHATSAPP EN ESPAÑOL
         // -----------------------------------------------------------------
+        const CART_STORAGE_KEY = 'wuwei_cart';
         let cart = [];
+
+        function saveCartToStorage() {
+            try {
+                localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+            } catch (e) {
+                console.warn('No se pudo guardar el carrito en localStorage:', e);
+            }
+        }
+
+        function loadCartFromStorage() {
+            try {
+                const raw = localStorage.getItem(CART_STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (!Array.isArray(parsed)) return;
+
+                // Reconstruir y validar contra MENU_CATEGORIES actual para evitar precios desactualizados
+                cart = parsed.reduce((acc, savedEntry) => {
+                    const item = findMenuItem(savedEntry.itemId);
+                    const variantIdx = Number.isInteger(savedEntry.variantIdx) ? savedEntry.variantIdx : 0;
+                    const variant = item?.variants?.[variantIdx];
+                    const qty = parseInt(savedEntry.qty, 10);
+
+                    if (item && variant && qty > 0) {
+                        acc.push({
+                            key: `${item.id}__${variantIdx}`,
+                            itemId: item.id,
+                            variantIdx: variantIdx,
+                            nameEs: variant.labelEs ? `${item.nameEs} (${variant.labelEs})` : item.nameEs,
+                            nameDisplay: variant.labelEs
+                                ? `${item.name[currentLang] || item.name.es} (${variant.label[currentLang] || variant.label.es})`
+                                : (item.name[currentLang] || item.name.es),
+                            unitPrice: variant.price,
+                            qty: qty
+                        });
+                    }
+                    return acc;
+                }, []);
+            } catch (e) {
+                console.warn('Error leyendo el carrito guardado:', e);
+                cart = [];
+            }
+        }
 
         function addToCart(itemId) {
             const item = findMenuItem(itemId);
@@ -1745,7 +1950,9 @@
                 });
             }
 
+            saveCartToStorage();
             updateCartUI();
+            bounceCartButton();
             refreshItemLineAction(itemId);
             showToast(I18N[currentLang].addedToast);
         }
@@ -1758,7 +1965,10 @@
             if (cart[idx].qty <= 0) {
                 cart.splice(idx, 1);
             }
+
+            saveCartToStorage();
             updateCartUI();
+            if (delta > 0) bounceCartButton();
             refreshItemLineAction(affectedItemId);
             renderCartModalItems();
         }
@@ -2162,7 +2372,7 @@
             if (day === 1) return false;
 
             const totalMinutes = spainTime.getHours() * 60 + spainTime.getMinutes();
-            return totalMinutes >= (13 * 60) && totalMinutes < (23 * 60 + 30);
+            return totalMinutes >= (13 * 60) && totalMinutes < (23 * 60);
         }
 
         function closeTakeawayNotice() {
@@ -2240,19 +2450,6 @@
         window.addEventListener('popstate', (event) => {
             const viewFromHash = window.location.hash.replace('#', '') || 'home';
             navigateTo(viewFromHash, false);
-        });
-
-        // 3. Al abrir o refrescar la página (F5), recuperar la vista y el idioma activos
-        document.addEventListener('DOMContentLoaded', () => {
-            const initialView = window.location.hash.replace('#', '') || 'home';
-            history.replaceState({ view: initialView }, '', `#${initialView}`);
-            navigateTo(initialView, false);
-
-            // Recuperar también el idioma elegido antes de refrescar
-            const savedLang = localStorage.getItem('wuwei_lang');
-            if (savedLang && typeof setLanguage === 'function') {
-                setLanguage(savedLang);
-            }
         });
 
         function updateHeaderSubtitle() {
@@ -2378,10 +2575,38 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
+            // 1. Inicializar fechas de reserva y estado del carrito
             initReservationDefaults();
-            renderAllMenus();
+            loadCartFromStorage();
             updateCartUI();
+
+            // 2. Recuperar el idioma guardado (o usar 'es' por defecto) y renderizar la carta una sola vez
+            const savedLang = localStorage.getItem('wuwei_lang');
+            if (savedLang && I18N[savedLang]) {
+                setLanguage(savedLang);
+            } else {
+                renderAllMenus();
+            }
+
+            // 3. Recuperar la vista activa según el hash de la URL (#carta, #takeaway, etc.)
+            const initialView = window.location.hash.replace('#', '') || 'home';
+            history.replaceState({ view: initialView }, '', `#${initialView}`);
+            navigateTo(initialView, false);
         });
+
+        // Animación para que el boton del carrito rebote
+        let cartBounceTimer = null;
+        function bounceCartButton() {
+            const btn = document.getElementById('floating-cart-btn');
+            if (!btn) return;
+            btn.classList.remove('scale-110');
+            void btn.offsetWidth; // Reinicia el flujo si el usuario pulsa varias veces seguidas
+            btn.classList.add('scale-110');
+            clearTimeout(cartBounceTimer);
+            cartBounceTimer = setTimeout(() => {
+                btn.classList.remove('scale-110');
+            }, 150);
+        }
 
     </script>
 </body>
