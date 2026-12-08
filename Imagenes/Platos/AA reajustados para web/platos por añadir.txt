@@ -1,0 +1,44 @@
+Platos que faltan por implementar imagen
+Sopas
+  -Sopa miso
+  -Sopa langostions
+  -Sopa wonton
+
+Entrantes
+  -Edamame
+  -Brochetas T
+  -Brochetas C
+
+Dim sum
+  -Xiaolong bao
+  -Shengjian bao
+  -Yutu bao
+  -Gyozas de pollo
+  -Gyozas de verdura
+  -Panecillo bao de pollo
+  -Panecillo bao de pato
+
+Carnes
+  -Karaage
+  -Chips de pollo
+  -Pollo picante y verduras
+  -Pollo taiwanes tres tazas
+  -Curry rojo
+  -Costillas hierbabuena
+  -Cordero a baja temperatura
+
+Pescados y mariscos
+  -Langostinos con sal y pimienta
+  -Langostinos con verduras
+  -Pescado frito al estilo thai
+
+Verduras
+  -Brocoli con ajillo
+
+Arroz
+  -Arroz dorado con huevo
+  -Arroz dorado con solomillo y trufa
+  -Arroz blanco
+
+Fideos
+  -Yakisoba
