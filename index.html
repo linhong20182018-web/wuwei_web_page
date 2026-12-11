@@ -129,6 +129,15 @@
                 0 3px 10px rgba(0, 0, 0, 0.9),
                 0 6px 24px rgba(0, 0, 0, 0.85);
         }
+
+        @keyframes kenburns {
+            0% { transform: scale(1) translate(0, 0); }
+            100% { transform: scale(1.1) translate(-1%, -1%); }
+        }
+        .animate-kenburns {
+            animation: kenburns 16s ease-in-out infinite alternate;
+            will-change: transform;
+        }
     </style>
 </head>
 <body class="bg-wuwei-paper text-wuwei-ink font-sans antialiased selection:bg-wuwei-red selection:text-white min-h-screen flex flex-col">
@@ -136,9 +145,8 @@
     <!-- =====================================================================
          BARRA SUPERIOR FIJA (Navegación Izquierda + Selector de 4 Idiomas)
     ====================================================================== -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-xs">
+    <header id="main-header" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-transparent border-b border-transparent">
         <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
-            <!-- Izquierda: Flecha atrás (en vistas internas) o Marca (en Inicio) -->
             <div class="flex items-center gap-3">
                 <button id="btn-back-home" onclick="navigateTo('home')" class="hidden items-center justify-center w-10 h-10 rounded-full bg-stone-100 hover:bg-stone-200 active:scale-95 text-stone-900 transition-all border border-stone-300" aria-label="Volver al inicio" title="Volver">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
@@ -148,18 +156,17 @@
 
                 <button onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left group">
                     <div>
-                        <span class="font-serif font-bold text-lg tracking-wide text-stone-900 block leading-none">五味 WUWEI</span>
-                        <span id="header-view-subtitle" class="text-[11px] font-medium text-stone-500 uppercase tracking-wider block mt-0.5">San Pedro Alcántara</span>
+                        <span id="header-brand-title" class="font-serif font-bold text-lg tracking-wide text-white block leading-none transition-colors duration-300">五味 WUWEI</span>
+                        <span id="header-view-subtitle" class="text-[11px] font-medium text-white/85 uppercase tracking-wider block mt-0.5 transition-colors duration-300">San Pedro Alcántara</span>
                     </div>
                 </button>
             </div>
 
-            <!-- Derecha: Selector de 4 Idiomas (ES por defecto, EN, FR, ZH) -->
-            <div class="flex items-center bg-stone-100 p-1 rounded-xl border border-stone-200" role="group" aria-label="Selector de idioma">
+            <div id="lang-switcher-box" class="flex items-center bg-black/35 backdrop-blur-md p-1 rounded-xl border border-white/20 transition-all duration-300" role="group" aria-label="Selector de idioma">
                 <button onclick="setLanguage('es')" data-lang="es" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-wuwei-red text-white shadow-xs">ES</button>
-                <button onclick="setLanguage('en')" data-lang="en" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-stone-600 hover:text-stone-900 transition-all">EN</button>
-                <button onclick="setLanguage('fr')" data-lang="fr" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-stone-600 hover:text-stone-900 transition-all">FR</button>
-                <button onclick="setLanguage('zh')" data-lang="zh" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-stone-600 hover:text-stone-900 transition-all">中文</button>
+                <button onclick="setLanguage('en')" data-lang="en" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-white/90 hover:text-white transition-all">EN</button>
+                <button onclick="setLanguage('fr')" data-lang="fr" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-white/90 hover:text-white transition-all">FR</button>
+                <button onclick="setLanguage('zh')" data-lang="zh" class="lang-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-white/90 hover:text-white transition-all">中文</button>
             </div>
         </div>
     </header>
@@ -174,119 +181,88 @@
         ================================================================== -->
         <section id="view-home" class="view-section space-y-6">
             
-            <!-- 1. Deslizable (Slider) con huecos de foto, Logo, Nombre y Presentación -->
-            <div class="relative w-full overflow-hidden bg-stone-900 text-white shadow-lg">                
-                <div id="hero-slider" class="relative w-full aspect-video sm:aspect-auto sm:h-96 overflow-hidden shadow-md bg-stone-900">
-                    
-                    <!-- Slide 1 -->
-                    <div class="hero-slide absolute inset-0 transition-opacity duration-500 opacity-100 flex flex-col justify-end p-6 sm:p-10 bg-gradient-to-br from-stone-800 via-stone-900 to-neutral-950">
-                        <!-- Hueco visual de foto -->
-                        <img src="Imagenes/Portada1.jpg" alt="Platos Wuwei" class="absolute inset-0 w-full h-full object-cover">
-                    
-                        <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.45) 20%, rgba(0, 0, 0, 0) 100%);"></div>
-
-                        <!-- Presentación breve -->
-                        <div class="relative z-10">
-                            <p data-i18n="slide1Desc" class="font-serif font-medium tracking-wide text-base sm:text-lg text-white leading-relaxed" style="text-shadow: 0 2px 4px #000, 0 4px 16px rgba(0, 0, 0, 0.95);">
-                                Los cinco sabores esenciales de la alta cocina asiática.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Slide 2 -->
-                    <div class="hero-slide absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none flex flex-col justify-end p-6 sm:p-10 bg-gradient-to-br from-red-950 via-stone-900 to-stone-950">
-                        
-                        <img src="Imagenes/Portada2.jpg" alt="Platos Wuwei" class="absolute inset-0 w-full h-full object-cover">
-
-                        <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.45) 20%, rgba(0, 0, 0, 0) 100%);"></div>
-
-                        <div class="relative z-10 max-w-xl">
-                            <p data-i18n="slide2Desc" class="font-serif font-medium tracking-wide text-base sm:text-lg text-white leading-relaxed" style="text-shadow: 0 2px 4px #000, 0 4px 16px rgba(0, 0, 0, 0.95);">
-                                Xiaolong bao, hakao de langostino, pato Pekín y currys aromáticos elaborados con ingredientes frescos.                            
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Slide 3 -->
-                    <div class="hero-slide absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none flex flex-col justify-end p-6 sm:p-10 bg-gradient-to-br from-stone-900 via-amber-950/50 to-stone-950">
-                        
-                        <img src="Imagenes/Portada3.jpg" alt="Platos Wuwei" class="absolute inset-0 w-full h-full object-cover">
-
-                        <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.45) 20%, rgba(0, 0, 0, 0) 100%);"></div>
-
-                        <div class="relative z-10 max-w-xl">
-                            <p data-i18n="slide3Desc" class="font-serif font-medium tracking-wide text-base sm:text-lg text-white leading-relaxed" style="text-shadow: 0 2px 4px #000, 0 4px 16px rgba(0, 0, 0, 0.95);">
-                                Haz tu pedido online para recoger sin esperas o reserva tu mesa directamente en nuestro restaurante.
-                            </p>
-                        </div>
-                    </div>
+            <!-- Portada Carrusel Automático (Sin controles manuales) -->
+            <div id="hero-banner" class="relative w-full h-[320px] sm:h-[440px] overflow-hidden bg-stone-900 text-white shadow-lg select-none">
+                
+                <!-- Slide 1 -->
+                <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-100">
+                    <img src="Imagenes/portada1.jpeg" alt="Platos Wuwei" class="absolute inset-0 w-full h-full object-cover animate-kenburns">
                 </div>
 
-                <!-- Controles del deslizable -->
-                <button onclick="prevSlide()" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/40 hover:bg-black/70 text-white flex items-center justify-center backdrop-blur-xs transition-all" aria-label="Anterior">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-                </button>
-                <button onclick="nextSlide()" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/40 hover:bg-black/70 text-white flex items-center justify-center backdrop-blur-xs transition-all" aria-label="Siguiente">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                </button>
+                <!-- Slide 2 -->
+                <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-0 pointer-events-none">
+                    <img src="Imagenes/portada2.jpeg" alt="Platos Wuwei" class="absolute inset-0 w-full h-full object-cover animate-kenburns">
+                </div>
 
-                <!-- Indicadores (puntos) -->
-                <div class="absolute bottom-3 right-5 z-20 flex items-center gap-1.5">
-                    <button onclick="goToSlide(0)" class="slider-dot w-6 h-2 rounded-full bg-white transition-all"></button>
-                    <button onclick="goToSlide(1)" class="slider-dot w-2 h-2 rounded-full bg-white/40 transition-all"></button>
-                    <button onclick="goToSlide(2)" class="slider-dot w-2 h-2 rounded-full bg-white/40 transition-all"></button>
+                <!-- Slide 3 -->
+                <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-0 pointer-events-none">
+                    <img src="Imagenes/portada3.jpeg" alt="Platos Wuwei" class="absolute inset-0 w-full h-full object-cover animate-kenburns">
+                </div>
+
+                <!-- Degradado superior fijo para la barra transparente -->
+                <div class="absolute inset-x-0 top-0 h-28 z-[5] pointer-events-none" style="background: linear-gradient(to bottom, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0) 100%);"></div>
+
+            </div>
+            
+            <!-- Horario de apertura -->
+            <div class="px-2 py-1 flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 text-center">
+                <div class="inline-flex items-center gap-2 text-wuwei-red font-bold text-xs uppercase tracking-wider">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span data-i18n="hoursLabel">Horario</span>
+                </div>
+                <span class="hidden sm:inline text-stone-300">|</span>
+                <span data-i18n="hoursValue" class="text-sm font-semibold text-stone-800">Martes a Domingo · 13:00 – 23:00</span>
+            </div>
+
+            <!-- Apartado de descripción (recuadro blanco a ancho completo sin márgenes) -->
+            <div class="w-full bg-white border-y border-stone-200/80 py-8 sm:py-10 px-4">
+                <div class="max-w-3xl mx-auto text-center space-y-3">
+                    <span class="inline-block w-8 h-0.5 bg-wuwei-red rounded-full"></span>
+                    <h2 data-i18n="aboutTitle" class="font-serif text-xl sm:text-2xl font-bold text-stone-900">
+                        Nuestro restaurante
+                    </h2>
+                    <p data-i18n="aboutDesc" class="text-sm sm:text-base text-stone-600 leading-relaxed">
+                        En WUWEI (五味) rendimos homenaje a la tradición culinaria asiática combinando recetas chinas auténticas con propuestas de cocina fusión contemporánea. Situados en el Centro Comercial Guadalmina III, en San Pedro Alcántara, creamos un espacio acogedor y moderno donde la frescura del producto y el cuidado en cada detalle marcan la diferencia.
+                    </p>
                 </div>
             </div>
 
-            
-            <div class="max-w-5xl mx-auto px-4 py-6 space-y-6">
-                <!-- Horario de apertura -->
-                <div class="bg-white rounded-2xl border border-stone-200 px-5 py-3.5 shadow-2xs flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 text-center">
-                    <div class="inline-flex items-center gap-2 text-wuwei-red font-bold text-xs uppercase tracking-wider">
-                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                        <span data-i18n="hoursLabel">Horario</span>
+                <div class="max-w-5xl mx-auto">
+                     <!-- 2. Tres Botones Principales: Carta, Para llevar, Reservar -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 bg-wuwei-red text-white shadow-md rounded-none sm:rounded-2xl overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-white/15">
+                        <!-- Botón Carta -->
+                        <button onclick="navigateTo('carta')" class="group flex items-center justify-between sm:flex-col sm:items-start gap-3.5 p-5 text-left">
+                            <svg class="w-7 h-7 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                            <div class="flex-1">
+                                <span data-i18n="btnMenu" class="block font-bold text-lg text-white">Carta</span>
+                                <span data-i18n="btnMenuSub" class="block text-xs text-red-100 mt-0.5">Platos y alérgenos</span>
+                            </div>
+                            <svg class="w-5 h-5 text-red-200 sm:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+
+                        <!-- Botón Para llevar -->
+                        <button onclick="navigateTo('takeaway')" class="group flex items-center justify-between sm:flex-col sm:items-start gap-3.5 p-5 text-left">
+                            <svg class="w-7 h-7 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                            <div class="flex-1">
+                                <span data-i18n="btnTakeaway" class="block font-bold text-lg text-white">Para llevar</span>
+                                <span data-i18n="btnTakeawaySub" class="block text-xs text-red-100 mt-0.5">Pedir para recoger</span>
+                            </div>
+                            <svg class="w-5 h-5 text-red-200 sm:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+
+                        <!-- Botón Reservar -->
+                        <button onclick="navigateTo('reservar')" class="group flex items-center justify-between sm:flex-col sm:items-start gap-3.5 p-5 text-left">
+                            <svg class="w-7 h-7 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            <div class="flex-1">
+                                <span data-i18n="btnReserve" class="block font-bold text-lg text-white">Reservar</span>
+                                <span data-i18n="btnReserveSub" class="block text-xs text-red-100 mt-0.5">Reserva tu mesa</span>
+                            </div>
+                            <svg class="w-5 h-5 text-red-200 sm:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
                     </div>
-                    <span class="hidden sm:inline text-stone-300">|</span>
-                    <span data-i18n="hoursValue" class="text-sm font-semibold text-stone-800">Martes a Domingo · 13:00 – 23:00
-                    </span>
-                </div>
+                </div> 
 
-                <!-- 2. Tres Botones Principales: Carta, Para llevar, Reservar -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                    <button onclick="navigateTo('carta')" class="group flex items-center justify-between sm:flex-col sm:items-start gap-3 p-5 rounded-2xl bg-wuwei-red text-white border-2 border-wuwei-red hover:bg-wuwei-redDark shadow-md transition-all active:scale-[0.99] text-left">
-                        <div class="w-11 h-11 rounded-xl bg-white/15 text-white flex items-center justify-center">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-                        </div>
-                        <div class="flex-1">
-                            <span data-i18n="btnMenu" class="block font-bold text-lg text-white">Carta</span>
-                            <span data-i18n="btnMenuSub" class="block text-xs text-red-100 mt-0.5">Platos y alérgenos</span>
-                        </div>
-                        <svg class="w-5 h-5 text-red-200 sm:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                    </button>
-
-                    <button onclick="navigateTo('takeaway')" class="group flex items-center justify-between sm:flex-col sm:items-start gap-3 p-5 rounded-2xl bg-wuwei-red text-white border-2 border-wuwei-red hover:bg-wuwei-redDark shadow-md transition-all active:scale-[0.99] text-left">
-                        <div class="w-11 h-11 rounded-xl bg-white/15 text-white flex items-center justify-center">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-                        </div>
-                        <div class="flex-1">
-                            <span data-i18n="btnTakeaway" class="block font-bold text-lg text-white">Para llevar</span>
-                            <span data-i18n="btnTakeawaySub" class="block text-xs text-red-100 mt-0.5">Pedir para recoger</span>
-                        </div>
-                        <svg class="w-5 h-5 text-red-200 sm:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                    </button>
-
-                    <button onclick="navigateTo('reservar')" class="group flex items-center justify-between sm:flex-col sm:items-start gap-3 p-5 rounded-2xl bg-wuwei-red text-white border-2 border-wuwei-red hover:bg-wuwei-redDark shadow-md transition-all active:scale-[0.99] text-left">
-                        <div class="w-11 h-11 rounded-xl bg-white/15 text-white flex items-center justify-center">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                        </div>
-                        <div class="flex-1">
-                            <span data-i18n="btnReserve" class="block font-bold text-lg text-white">Reservar</span>
-                            <span data-i18n="btnReserveSub" class="block text-xs text-red-100 mt-0.5">Reserva tu mesa</span>
-                        </div>
-                        <svg class="w-5 h-5 text-red-200 sm:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                    </button>
-                </div>
-
+            <div class="max-w-5xl mx-auto px-4 py-6 space-y-6">
                 <!-- 3. Teléfono, Dirección clicable a Google Maps y Cuadro con Mapa incrustado -->
                 <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-xs space-y-5">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -336,7 +312,7 @@
         <!-- =================================================================
              VISTA 2: CARTA (Solo lectura visual + Alérgenos SVG)
         ================================================================== -->
-        <section id="view-carta" class="view-section hidden w-full max-w-5xl mx-auto px-4 py-6 pb-24 space-y-6">
+        <section id="view-carta" class="view-section hidden w-full max-w-5xl mx-auto px-4 pt-24 py-6 pb-24 space-y-6">
             <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                     <h2 data-i18n="menuTitle" class="font-serif text-2xl sm:text-3xl font-bold text-stone-900">Nuestra Carta</h2>
@@ -380,7 +356,7 @@
         <!-- =================================================================
              VISTA 3: PARA LLEVAR (Pedidos para recoger únicamente + Carrito WhatsApp)
         ================================================================== -->
-        <section id="view-takeaway" class="view-section hidden w-full max-w-5xl mx-auto px-4 py-6 pb-28 space-y-5">
+        <section id="view-takeaway" class="view-section hidden w-full max-w-5xl mx-auto px-4 pt-24 py-6 pb-28 space-y-5">
             <!-- Aviso claro de recogida únicamente -->
             <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3">
                 <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0 mt-0.5">
@@ -426,7 +402,7 @@
         <!-- =================================================================
              VISTA 4: RESERVAR (Formulario + Google Apps Script 30 min + aviso 1 semana)
         ================================================================== -->
-        <section id="view-reservar" class="view-section hidden w-full max-w-5xl mx-auto px-4 py-6 pb-16 space-y-6">
+        <section id="view-reservar" class="view-section hidden w-full max-w-5xl mx-auto px-4 pt-24 py-6 pb-16 space-y-6">
             <div class="max-w-xl mx-auto bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-xs space-y-6">
                 <div class="border-b border-stone-100 pb-4">
                     <h2 data-i18n="reserveTitle" class="font-serif text-2xl sm:text-3xl font-bold text-stone-900">Reservar Mesa</h2>
@@ -608,7 +584,74 @@
             </div>
         </section>
 
+        <!-- =====================================================================
+            PIE DE PÁGINA (FOOTER) MINIMALISTA
+        ====================================================================== -->
+        <footer class="w-full bg-wuwei-red text-white mt-auto">
+            <div class="max-w-5xl mx-auto px-4 py-6 pb-20 sm:pb-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/90">
+                <span>© 2026 五味 WUWEI · San Pedro Alcántara</span>
+                <button type="button" onclick="openLegalModal()" data-i18n="legalFooterLink" class="text-white hover:text-red-100 underline underline-offset-2 transition-colors">
+                    Aviso Legal y Privacidad / Uso de almacenamiento local
+                </button>
+            </div>
+        </footer>
     </main>
+
+    <!-- =====================================================================
+        DESPLEGABLE DE PANTALLA COMPLETA
+    ====================================================================== -->
+    <div id="fullscreen-nav-menu" class="hidden fixed inset-0 z-50 bg-wuwei-red/95 backdrop-blur-md text-white flex flex-col justify-between p-6 transition-opacity duration-200">
+        <!-- Cabecera superior del menú con botón cerrar (X) -->
+        <div class="max-w-5xl w-full mx-auto flex items-center justify-between h-12">
+            <span class="font-serif font-bold text-xl tracking-wide text-white">五味 WUWEI</span>
+            <button type="button" onclick="closeNavMenu()" aria-label="Cerrar menú" class="w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 text-white flex items-center justify-center transition-all">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Enlaces principales centrados (Carta, Para llevar, Reservar) -->
+        <nav class="max-w-md w-full mx-auto flex flex-col divide-y divide-white/15 my-auto">
+            <button type="button" onclick="navigateFromMenu('carta')" class="group w-full flex items-center justify-between py-5 px-2 text-left transition-all active:scale-[0.99]">
+                <div class="flex items-center gap-4">
+                    <svg class="w-6 h-6 text-white/90 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                    <div>
+                        <span data-i18n="btnMenu" class="block font-serif font-bold text-2xl text-white group-hover:translate-x-1 transition-transform">Carta</span>
+                        <span data-i18n="btnMenuSub" class="block text-xs text-red-100/85 mt-0.5">Platos y alérgenos</span>
+                    </div>
+                </div>
+                <svg class="w-5 h-5 text-white/70 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+
+            <button type="button" onclick="navigateFromMenu('takeaway')" class="group w-full flex items-center justify-between py-5 px-2 text-left transition-all active:scale-[0.99]">
+                <div class="flex items-center gap-4">
+                    <svg class="w-6 h-6 text-white/90 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                    <div>
+                        <span data-i18n="btnTakeaway" class="block font-serif font-bold text-2xl text-white group-hover:translate-x-1 transition-transform">Para llevar</span>
+                        <span data-i18n="btnTakeawaySub" class="block text-xs text-red-100/85 mt-0.5">Pedir para recoger</span>
+                    </div>
+                </div>
+                <svg class="w-5 h-5 text-white/70 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+
+            <button type="button" onclick="navigateFromMenu('reservar')" class="group w-full flex items-center justify-between py-5 px-2 text-left transition-all active:scale-[0.99]">
+                <div class="flex items-center gap-4">
+                    <svg class="w-6 h-6 text-white/90 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    <div>
+                        <span data-i18n="btnReserve" class="block font-serif font-bold text-2xl text-white group-hover:translate-x-1 transition-transform">Reservar</span>
+                        <span data-i18n="btnReserveSub" class="block text-xs text-red-100/85 mt-0.5">Reserva tu mesa</span>
+                    </div>
+                </div>
+                <svg class="w-5 h-5 text-white/70 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+        </nav>
+
+        <!-- Pie del menú con horario -->
+        <div class="text-center text-xs text-red-100/90 pb-2">
+            <span data-i18n="hoursValue">Martes a Domingo · 13:00 – 23:00</span>
+        </div>
+    </div>
 
     <!-- Modal de aviso: Fuera de horario (Para llevar) -->
     <div id="closed-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4">
@@ -629,6 +672,16 @@
             </button>
         </div>
     </div>
+
+    <!-- =====================================================================
+        BOTÓN HAMBURGUESA FLOTANTE INFERIOR DERECHO
+    ====================================================================== -->
+    <button type="button" id="floating-nav-btn" onclick="openNavMenu()" aria-label="Abrir menú"
+        class="fixed bottom-5 right-4 z-40 w-13 h-13 p-3.5 rounded-full bg-wuwei-red hover:bg-wuwei-redDark active:scale-95 text-white flex items-center justify-center shadow-xl border border-white/25 transition-all">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+    </button>
 
     <!-- =====================================================================
          ÍNDICE DESPLEGABLE FLOTANTE INFERIOR DERECHO (En Carta y Para llevar)
@@ -706,6 +759,36 @@
         </div>
     </div>
 
+    <!-- =====================================================================
+        MODAL DE AVISO LEGAL, PRIVACIDAD Y ALMACENAMIENTO LOCAL
+    ====================================================================== -->
+    <div id="legal-modal" onclick="if(event.target === this) closeLegalModal()" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl border border-stone-200 overflow-hidden flex flex-col max-h-[85vh]">
+            <!-- Cabecera -->
+            <div class="px-6 py-4 bg-stone-50 border-b border-stone-200 flex items-center justify-between">
+                <div>
+                    <h3 data-i18n="legalModalTitle" class="font-bold text-base sm:text-lg text-stone-900">Aviso Legal y Privacidad</h3>
+                    <span class="text-xs text-stone-500">五味 WUWEI · Guadalmina III</span>
+                </div>
+                <button type="button" onclick="closeLegalModal()" class="w-9 h-9 rounded-full bg-stone-200/70 hover:bg-stone-300 flex items-center justify-center text-stone-700" aria-label="Cerrar">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Contenido informativo -->
+            <div id="legal-modal-content" class="p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-stone-600 leading-relaxed">
+                <!-- Renderizado dinámico según el idioma seleccionado -->
+            </div>
+
+            <!-- Pie -->
+            <div class="p-4 bg-stone-50 border-t border-stone-200">
+                <button type="button" onclick="closeLegalModal()" data-i18n="legalCloseBtn" class="w-full py-2.5 px-5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white font-semibold text-sm transition-colors">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Notificación Toast flotante -->
     <div id="toast-notification" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200 bg-stone-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg">
         Añadido al carrito
@@ -730,9 +813,6 @@
                 photoSlot1: "Hueco para foto principal 1",
                 photoSlot2: "Hueco para foto Dim Sum & Especialidades 2",
                 photoSlot3: "Hueco para foto Sala & Ambiente 3",
-                slide1Desc: "Los cinco sabores esenciales de la cocina asiática.",
-                slide2Desc: "Xiaolong bao, hakao de langostino, pato Pekín y currys aromáticos elaborados con ingredientes frescos.",
-                slide3Desc: "Haz tu pedido online para recoger sin esperas o reserva tu mesa directamente en nuestro restaurante.",
                 hoursLabel: "Horario",
                 hoursValue: "Martes a Domingo · 13:00 – 23:00",
                 btnMenu: "Carta",
@@ -787,7 +867,10 @@
                 emptyCart: "Tu carrito está vacío. Añade platos de la lista para hacer tu pedido.",
                 addedToast: "Añadido al carrito",
                 photoPlaceholder: "Foto",
-                addBtn: "Añadir"
+                addBtn: "Añadir",
+                legalFooterLink: "Aviso Legal y Privacidad / Uso de almacenamiento local",
+                legalModalTitle: "Aviso Legal y Privacidad",
+                legalCloseBtn: "Cerrar",
             },
             en: {
                 subtitleHome: "San Pedro Alcántara",
@@ -797,9 +880,6 @@
                 photoSlot1: "Main photo placeholder 1",
                 photoSlot2: "Dim Sum & Specialties photo placeholder 2",
                 photoSlot3: "Dining room & ambiance photo placeholder 3",
-                slide1Desc: "The five essential flavors of Asian cuisine.",
-                slide2Desc: "Xiaolong bao, shrimp hakao, Peking duck, and aromatic curries crafted with fresh ingredients.",
-                slide3Desc: "Order online for quick pickup or book your table directly at our restaurant.",
                 hoursLabel: "Opening Hours",
                 hoursValue: "Tuesday to Sunday · 13:00 – 23:00",
                 btnMenu: "Menu",
@@ -854,7 +934,10 @@
                 emptyCart: "Your cart is empty. Add dishes from the list to place your order.",
                 addedToast: "Added to cart",
                 photoPlaceholder: "Photo",
-                addBtn: "Add"
+                addBtn: "Add",
+                legalFooterLink: "Legal Notice & Privacy / Local Storage Use",
+                legalModalTitle: "Legal Notice & Privacy",
+                legalCloseBtn: "Close",
             },
             fr: {
                 subtitleHome: "San Pedro Alcántara",
@@ -864,9 +947,6 @@
                 photoSlot1: "Emplacement photo principale 1",
                 photoSlot2: "Emplacement photo Dim Sum & Spécialités 2",
                 photoSlot3: "Emplacement photo Salle & Ambiance 3",
-                slide1Desc: "Les cinq saveurs essentielles de la cuisine asiatique.",
-                slide2Desc: "Xiaolongbao, hakao aux crevettes, canard laqué de Pékin et currys parfumés préparés avec des ingrédients frais.",
-                slide3Desc: "Commandez en ligne à emporter sans attente ou réservez votre table directement dans notre restaurant.",
                 hoursLabel: "Horaires",
                 hoursValue: "Mardi au Dimanche · 13:00 – 23:00",
                 btnMenu: "Carte",
@@ -921,7 +1001,10 @@
                 emptyCart: "Votre panier est vide. Ajoutez des plats pour commander.",
                 addedToast: "Ajouté au panier",
                 photoPlaceholder: "Photo",
-                addBtn: "Ajouter"
+                addBtn: "Ajouter",
+                legalFooterLink: "Mentions Légales & Confidentialité / Stockage local",
+                legalModalTitle: "Mentions Légales & Confidentialité",
+                legalCloseBtn: "Fermer",
             },
             zh: {
                 subtitleHome: "圣佩德罗·阿尔坎塔拉",
@@ -931,9 +1014,6 @@
                 photoSlot1: "主视觉图片预留位 1",
                 photoSlot2: "手工点心与招牌菜图片预留位 2",
                 photoSlot3: "餐厅环境图片预留位 3",
-                slide1Desc: "融合亚洲料理五味精髓。",
-                slide2Desc: "小笼包、鲜虾饺、北京烤鸭及采用新鲜食材烹制的香浓咖喱。",
-                slide3Desc: "在线下单免排队到店自取，或直接预订我们的餐桌。",
                 hoursLabel: "营业时间",
                 hoursValue: "周二至周日 · 13:00 – 23:00",
                 btnMenu: "菜单",
@@ -988,7 +1068,10 @@
                 emptyCart: "购物车为空，请从菜单中选择菜品。",
                 addedToast: "已加入购物车",
                 photoPlaceholder: "图片",
-                addBtn: "加入"
+                addBtn: "加入",
+                legalFooterLink: "法律声明与隐私政策 / 本地存储说明",
+                legalModalTitle: "法律声明与隐私政策",
+                legalCloseBtn: "关闭",
             }
         };
 
@@ -1133,7 +1216,7 @@
                     {
                         id: "sopa-wenzhou",
                         nameEs: "Sopa de langostinos estilo Wenzhou",
-                        name: { es: "Sopa de langostinos estilo Wenzhou", en: "Wenzhou shrimp soup", fr: "Soupe de crevettes style Wenzhou", zh: "温州敲虾汤" },
+                        name: { es: "Sopa de langostinos estilo Wenzhou", en: "Wenzhou shrimp soup", fr: "Soupe de crevettes style Wenzhou", zh: "温州风敲虾汤" },
                         desc: { es: "Caldo suave de jengibre con gambas y cebollino", en: "Light ginger broth with shrimp and chives", fr: "Bouillon doux au gingembre avec crevettes et ciboulette", zh: "清香姜丝汤配虾仁与香葱" },
                         allergens: [6, 7],
                         variants: [{ label: { es: "Normal", en: "Regular", fr: "Normal", zh: "标准" }, labelEs: "", price: 7.00 }]
@@ -1149,6 +1232,7 @@
                     },
                     {
                         id: "sopa-wonton",
+                        img: "Imagenes/Platos/sopa wonton.png",
                         nameEs: "Sopa wonton",
                         name: { es: "Sopa wonton", en: "Wonton soup", fr: "Soupe wonton", zh: "鲜虾鸡肉馄饨汤" },
                         desc: { es: "Raviolis de langostinos y pollo en sopa", en: "Shrimp & chicken raviolis in soup", fr: "Raviolis de crevettes et poulet dans un bouillon", zh: "鲜虾鸡肉云吞配清汤" },
@@ -1163,6 +1247,7 @@
                 items: [
                     {
                         id: "edamame",
+                        img: "Imagenes/Platos/edamame.png",
                         nameEs: "Edamame",
                         name: { es: "Edamame", en: "Edamame", fr: "Edamame", zh: "盐水毛豆" },
                         desc: { es: "Vainas de soja y sal", en: "Soybean pods and salt", fr: "Gousses de soja et sel", zh: "水煮毛豆配海盐" },
@@ -1238,6 +1323,7 @@
                     },
                     {
                         id: "xiaolong-bao",
+                        img: "Imagenes/Platos/xiaolong bao.png",
                         nameEs: "Xiaolong bao (4 ud.)",
                         name: { es: "Xiaolong bao (4 ud.)", en: "Xiaolong bao (4 pcs)", fr: "Xiaolong bao (4 pcs)", zh: "小笼包 (4个)" },
                         desc: { es: "Panecillos rellenos de cerdo y verduras al vapor", en: "Steamed bun filled with pork and vegetables", fr: "Raviolis vapeur farcis au porc et légumes", zh: "鲜肉蔬菜灌汤小笼包" },
@@ -1246,6 +1332,7 @@
                     },
                     {
                         id: "shengjian-bao",
+                        img: "Imagenes/Platos/shengjian bao.png",
                         nameEs: "Shengjian bao (4 ud.)",
                         name: { es: "Shengjian bao (4 ud.)", en: "Shengjian bao (4 pcs)", fr: "Shengjian bao (4 pcs)", zh: "生煎包 (4个)" },
                         desc: { es: "Panecillos rellenos de cerdo y verduras a la sartén", en: "Pan-fried bun filled with pork and vegetables", fr: "Brioches poêlées farcies au porc et légumes", zh: "香脆底鲜肉蔬菜生煎包" },
@@ -1254,6 +1341,7 @@
                     },
                     {
                         id: "yutu-bao",
+                        img: "Imagenes/Platos/yutu bao.png",
                         nameEs: "Yutu bao (2 ud.)",
                         name: { es: "Yutu bao (2 ud.)", en: "Yutu bao (2 pcs)", fr: "Yutu bao (2 pcs)", zh: "玉兔奶黄包 (2个)" },
                         desc: { es: "Panecillos con forma de conejo rellenos de crema dulce de huevo y leche", en: "Rabbit-shaped buns filled with sweet egg and milk custard", fr: "Brioches en forme de lapin fourrées à la crème d'œuf et lait", zh: "萌兔造型香甜奶黄包" },
@@ -1264,7 +1352,7 @@
                         id: "siumai",
                         img: "Imagenes/Platos/siumai.png",
                         nameEs: "Siumai (4 ud.)",
-                        name: { es: "Siumai (4 ud.)", en: "Siumai (4 pcs)", fr: "Siumai (4 pcs)", zh: "香菇烧卖 (4个)" },
+                        name: { es: "Siumai (4 ud.)", en: "Siumai (4 pcs)", fr: "Siumai (4 pcs)", zh: "烧卖 (4个)" },
                         desc: { es: "Masa rellena con cerdo y shiitake", en: "Open-topped dumplings filled with pork and shiitake mushrooms", fr: "Bouchées vapeur au porc et champignons shiitake", zh: "鲜肉香菇蒸烧卖" },
                         allergens: [1, 10],
                         variants: [{ label: { es: "Normal", en: "Regular", fr: "Normal", zh: "标准" }, labelEs: "", price: 6.00 }]
@@ -1280,6 +1368,7 @@
                     },
                     {
                         id: "gyozas-pollo",
+                        img: "Imagenes/Platos/gyoza.png",
                         nameEs: "Gyozas de pollo (5 ud.)",
                         name: { es: "Gyozas de pollo (5 ud.)", en: "Chicken gyozas (5 pcs)", fr: "Gyozas au poulet (5 pcs)", zh: "鸡肉煎饺 (5个)" },
                         desc: { es: "Empanadillas de pollo y verduras a la sartén", en: "Pan-fried dumplings with chicken and vegetables", fr: "Raviolis grillés au poulet et légumes", zh: "香煎鸡肉蔬菜锅贴" },
@@ -1288,6 +1377,7 @@
                     },
                     {
                         id: "gyozas-verduras",
+                        img: "Imagenes/Platos/gyoza.png",
                         nameEs: "Gyozas de verduras (5 ud.)",
                         name: { es: "Gyozas de verduras (5 ud.)", en: "Vegetable gyozas (5 pcs)", fr: "Gyozas aux légumes (5 pcs)", zh: "素菜煎饺 (5个)" },
                         desc: { es: "Empanadillas de verduras a la sartén", en: "Pan-fried dumplings with vegetables", fr: "Raviolis grillés aux légumes", zh: "香煎什锦蔬菜锅贴" },
@@ -1354,6 +1444,7 @@
                 items: [
                     {
                         id: "karaage",
+                        img: "Imagenes/Platos/karaage.png",
                         nameEs: "Karaage casero (6 ud.)",
                         name: { es: "Karaage casero (6 ud.)", en: "Homemade karaage (6 pcs)", fr: "Karaage maison (6 pcs)", zh: "自制日式唐扬炸鸡 (6块)" },
                         desc: { es: "Bolitas de pollo rebozado crujiente", en: "Crispy fried chicken pops", fr: "Bouchées de poulet frit croustillant", zh: "外酥里嫩日式炸鸡块" },
@@ -1453,6 +1544,7 @@
                     },
                     {
                         id: "costillas-hierbabuena",
+                        img: "Imagenes/Platos/costillas.png",
                         nameEs: "Costillas fritas con hierbabuena",
                         name: { es: "Costillas fritas con hierbabuena", en: "Fried ribs with mint", fr: "Travers de porc frits à la menthe", zh: "薄荷香炸排骨" },
                         desc: { es: "Costillas marinadas y hierbabuena", en: "Marinated ribs and mint", fr: "Travers de porc marinés et menthe fraîche", zh: "秘制腌排骨配清香薄荷叶" },
@@ -1511,6 +1603,7 @@
                     },
                     {
                         id: "langostinos-sal-pimienta",
+                        img: "Imagenes/Platos/langostinos salpimienta.png",
                         nameEs: "Langostinos con sal y pimienta",
                         name: { es: "Langostinos con sal y pimienta", en: "Salt & pepper prawns", fr: "Crevettes sel et poivre", zh: "椒盐大虾" },
                         desc: { es: "Langostinos rebozados con sal y pimienta", en: "Crispy shrimps with salt and pepper", fr: "Crevettes croustillantes au sel et poivre", zh: "香酥椒盐大虾" },
@@ -1612,6 +1705,7 @@
                 items: [
                     {
                         id: "arroz-dorado",
+                        img: "Imagenes/Platos/arroz frito.png",
                         nameEs: "Arroz dorado con huevo",
                         name: { es: "Arroz dorado con huevo", en: "Egg fried rice", fr: "Riz sauté doré à l'œuf", zh: "黄金蛋炒饭" },
                         desc: { es: "Arroz salteado con huevo y tu ingrediente favorito", en: "Rice stir-fried with egg and your choice of ingredient", fr: "Riz sauté à l'œuf et garniture au choix", zh: "粒粒分明黄金蛋炒饭（可选配料）" },
@@ -1642,6 +1736,7 @@
                     },
                     {
                         id: "arroz-blanco",
+                        img: "Imagenes/Platos/arroz blanco.png",
                         nameEs: "Arroz blanco",
                         name: { es: "Arroz blanco", en: "White rice", fr: "Riz blanc", zh: "白米饭" },
                         desc: { es: "Arroz blanco al vapor", en: "Steamed white rice", fr: "Riz blanc vapeur", zh: "蒸香白米饭" },
@@ -1669,6 +1764,7 @@
                     },
                     {
                         id: "yakisoba",
+                        img: "Imagenes/Platos/yakisoba.png",
                         nameEs: "Yakisoba",
                         name: { es: "Yakisoba", en: "Yakisoba", fr: "Yakisoba", zh: "日式鲜虾炒面" },
                         desc: { es: "Tallarines salteados con langostino, huevo, pimentón dulce, cebolla y zanahoria", en: "Noodles stir-fried with shrimps, egg, bell pepper, onions and carrots", fr: "Nouilles sautées aux crevettes, œuf, poivron doux, oignon et carotte", zh: "日式细面炒大虾、鸡蛋、甜椒、洋葱与胡萝卜" },
@@ -1928,15 +2024,15 @@
 
         function saveCartToStorage() {
             try {
-                localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+                sessionStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
             } catch (e) {
-                console.warn('No se pudo guardar el carrito en localStorage:', e);
+                console.warn('No se pudo guardar el carrito en sessionStorage:', e);
             }
         }
 
         function loadCartFromStorage() {
             try {
-                const raw = localStorage.getItem(CART_STORAGE_KEY);
+                const raw = sessionStorage.getItem(CART_STORAGE_KEY);
                 if (!raw) return;
                 const parsed = JSON.parse(raw);
                 if (!Array.isArray(parsed)) return;
@@ -2408,7 +2504,7 @@
         }
 
         // -----------------------------------------------------------------
-        // 7. NAVEGACIÓN ENTRE VISTAS, SLIDER, ÍNDICE Y CAMBIO DE IDIOMA
+        // 7. NAVEGACIÓN ENTRE VISTAS, ÍNDICE Y CAMBIO DE IDIOMA
         // -----------------------------------------------------------------
         function isRestaurantOpen() {
             const spainTime = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Madrid' }));
@@ -2473,6 +2569,17 @@
                 }
             }
 
+            const navBtn = document.getElementById('floating-nav-btn');
+            if (navBtn) {
+                if (resolvedView === 'carta' || resolvedView === 'takeaway') {
+                    navBtn.classList.add('hidden');
+                    navBtn.classList.remove('flex');
+                } else {
+                    navBtn.classList.remove('hidden');
+                    navBtn.classList.add('flex');
+                }
+            }
+
             // 6. Mostrar aviso si entra a "Para llevar" fuera de horario
             if (resolvedView === 'takeaway' && !isRestaurantOpen()) {
                 const modal = document.getElementById('closed-modal');
@@ -2488,10 +2595,18 @@
             }
 
             window.scrollTo({ top: 0, behavior: 'instant' });
+            updateHeaderAppearance();
         }
         
         // 2. Detectar cuando el usuario pulsa el botón "Atrás" o "Adelante" del móvil/navegador
         window.addEventListener('popstate', (event) => {
+            const menu = document.getElementById('fullscreen-nav-menu');
+            // Si el desplegable está abierto al pulsar "Atrás", solo cerrarlo sin navegar fuera
+            if (menu && !menu.classList.contains('hidden')) {
+                closeNavMenu(true);
+                return;
+            }
+
             const viewFromHash = window.location.hash.replace('#', '') || 'home';
             navigateTo(viewFromHash, false);
         });
@@ -2542,10 +2657,7 @@
                 }
             });
 
-            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-                const key = el.getAttribute('data-i18n-placeholder');
-                if (dict[key]) el.setAttribute('placeholder', dict[key]);
-            });
+            updateHeaderAppearance();
 
             updateHeaderSubtitle();
             renderAllMenus();
@@ -2554,57 +2666,41 @@
             updateAvailableReservationTimes();
         }
 
-        let activeSlide = 0;
-        const totalSlides = 3;
+        function updateHeaderAppearance() {
+            const header = document.getElementById('main-header');
+            const brandTitle = document.getElementById('header-brand-title');
+            const brandSub = document.getElementById('header-view-subtitle');
+            const langBox = document.getElementById('lang-switcher-box');
+            const hero = document.getElementById('hero-banner');
+            if (!header) return;
 
-        function goToSlide(index) {
-            activeSlide = (index + totalSlides) % totalSlides;
-            const slides = document.querySelectorAll('.hero-slide');
-            const dots = document.querySelectorAll('.slider-dot');
+            const heroHeight = hero ? hero.offsetHeight - 64 : 260;
+            const isTransparent = (currentView === 'home') && (window.scrollY < heroHeight);
 
-            slides.forEach((slide, i) => {
-                if (i === activeSlide) {
-                    slide.classList.remove('opacity-0', 'pointer-events-none');
-                    slide.classList.add('opacity-100');
+            if (isTransparent) {
+                header.className = 'fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-transparent border-b border-transparent';
+                brandTitle.className = 'font-serif font-bold text-lg tracking-wide text-white block leading-none transition-colors duration-300';
+                brandSub.className = 'text-[11px] font-medium text-white/85 uppercase tracking-wider block mt-0.5 transition-colors duration-300';
+                langBox.className = 'flex items-center bg-black/35 backdrop-blur-md p-1 rounded-xl border border-white/20 transition-all duration-300';
+            } else {
+                header.className = 'fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-xs';
+                brandTitle.className = 'font-serif font-bold text-lg tracking-wide text-stone-900 block leading-none transition-colors duration-300';
+                brandSub.className = 'text-[11px] font-medium text-stone-500 uppercase tracking-wider block mt-0.5 transition-colors duration-300';
+                langBox.className = 'flex items-center bg-stone-100 p-1 rounded-xl border border-stone-200 transition-all duration-300';
+            }
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                if (btn.dataset.lang === currentLang) {
+                    btn.className = 'lang-btn px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-wuwei-red text-white shadow-xs';
                 } else {
-                    slide.classList.add('opacity-0', 'pointer-events-none');
-                    slide.classList.remove('opacity-100');
-                }
-            });
-
-            dots.forEach((dot, i) => {
-                if (i === activeSlide) {
-                    dot.className = 'slider-dot w-6 h-2 rounded-full bg-white transition-all';
-                } else {
-                    dot.className = 'slider-dot w-2 h-2 rounded-full bg-white/40 transition-all';
+                    btn.className = isTransparent
+                        ? 'lang-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-white/90 hover:text-white transition-all'
+                        : 'lang-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-stone-600 hover:text-stone-900 transition-all';
                 }
             });
         }
 
-        function nextSlide() { goToSlide(activeSlide + 1); }
-        function prevSlide() { goToSlide(activeSlide - 1); }
-
-        let touchStartX = 0;
-        let touchStartY = 0;
-        const sliderEl = document.getElementById('hero-slider');
-        if (sliderEl) {
-            sliderEl.addEventListener('touchstart', (e) => {
-                touchStartX = e.changedTouches[0].clientX;
-                touchStartY = e.changedTouches[0].clientY;
-            }, { passive: true });
-
-            sliderEl.addEventListener('touchend', (e) => {
-                const diffX = touchStartX - e.changedTouches[0].clientX;
-                const diffY = touchStartY - e.changedTouches[0].clientY;
-                if (Math.abs(diffX) > 40 && Math.abs(diffX) > Math.abs(diffY)) {
-                    diffX > 0 ? nextSlide() : prevSlide();
-                }
-            }, { passive: true });
-        }
-
-        setInterval(() => {
-            if (currentView === 'home') nextSlide();
-        }, 6000);
+        window.addEventListener('scroll', updateHeaderAppearance, { passive: true });
 
         let toastTimer = null;
         function showToast(text) {
@@ -2651,6 +2747,147 @@
                 btn.classList.remove('scale-110');
             }, 150);
         }
+
+        // -----------------------------------------------------------------
+        // 8. POP UP AVISO LEGAL
+        // -----------------------------------------------------------------
+        const LEGAL_TEXTS = {
+            es: `
+                <div>
+                    <h4 class="font-bold text-stone-900 mb-1">1. Titular de la web</h4>
+                    <p><strong>Titular:</strong> Chez Wu Bistro SL · <strong>CIF:</strong> B22631717<br>
+                    <strong>Dirección:</strong> Centro Comercial Guadalmina III, local 5, 29670 San Pedro Alcántara, Málaga.<br>
+                    <strong>Teléfono de contacto:</strong> +34 690 28 43 70</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-stone-900 mb-1">2. Uso de almacenamiento local (sin cookies publicitarias)</h4>
+                    <p>Esta web no utiliza cookies publicitarias ni de rastreo. Únicamente emplea el almacenamiento técnico del navegador para dos funciones estrictamente necesarias solicitadas por el usuario: mantener los platos añadidos al carrito durante tu sesión y recordar el idioma elegido. Estos datos no se ceden a terceros.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-stone-900 mb-1">3. Protección de datos en reservas</h4>
+                    <p>Los datos facilitados en el formulario de reserva (nombre, teléfono, fecha, hora y comensales) se tratan exclusivamente para gestionar y confirmar tu mesa en el restaurante, y no se utilizan con fines comerciales ni se comparten con terceros.</p>
+                </div>
+            `,
+            en: `
+                <div>
+                    <h4 class="font-bold text-stone-900 mb-1">1. Website Owner</h4>
+                    <p><strong>Owner:</strong> Chez Wu Bistro SL · <strong>Tax ID (CIF):</strong> B22631717<br>
+                    <strong>Address:</strong> Centro Comercial Guadalmina III, local 5, 29670 San Pedro Alcántara, Málaga, Spain.<br>
+                    <strong>Contact phone:</strong> +34 690 28 43 70</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-stone-900 mb-1">2. Local Storage Use (No Advertising Cookies)</h4>
+                    <p>This website does not use advertising or tracking cookies. It only uses technical browser storage for two strictly necessary functions: keeping your selected takeaway items in the cart and remembering your chosen language. This data is never shared with third parties.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-stone-900 mb-1">3. Reservation Data Privacy</h4>
+                    <p>Personal details submitted through the booking form (name, phone number, date, time, and party size) are processed solely to manage your table reservation and are never used for marketing or shared with third parties.</p>
+                </div>
+            `,
+            fr: `
+                <div>
+                    <h4 class="font-bold text-stone-900 mb-1">1. Éditeur du site</h4>
+                    <p><strong>Titulaire :</strong> Chez Wu Bistro SL · <strong>CIF :</strong> B22631717<br>
+                    <strong>Adresse :</strong> Centro Comercial Guadalmina III, local 5, 29670 San Pedro Alcántara, Málaga, Espagne.<br>
+                    <strong>Téléphone :</strong> +34 690 28 43 70</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-stone-900 mb-1">2. Stockage local (sans cookies publicitaires)</h4>
+                    <p>Ce site n'utilise aucun cookie publicitaire ou de suivi. Il utilise uniquement le stockage technique du navigateur pour deux fonctions strictement nécessaires: conserver votre panier à emporter et mémoriser la langue choisie. Ces données ne sont jamais cédées à des tiers.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-stone-900 mb-1">3. Données des réservations</h4>
+                    <p>Les informations saisies dans le formulaire de réservation (nom, téléphone, date, heure et nombre de personnes) sont utilisées uniquement pour gérer votre table au restaurant et ne sont jamais partagées avec des tiers.</p>
+                </div>
+            `,
+            zh: `
+                <div>
+                    <h4 class="font-bold text-stone-900 mb-1">1. 网站运营主体</h4>
+                    <p><strong>运营方：</strong>Chez Wu Bistro SL · <strong>税号 (CIF)：</strong>B22631717<br>
+                    <strong>地址：</strong>Centro Comercial Guadalmina III, local 5, 29670 San Pedro Alcántara, Málaga, Spain.<br>
+                    <strong>联系电话：</strong>+34 690 28 43 70</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-stone-900 mb-1">2. 本地存储说明（无广告追踪 Cookie）</h4>
+                    <p>本网站不使用任何广告或追踪类 Cookie，仅使用浏览器必要的技术性本地存储以实现您主动使用的两项功能：保存外带购物车中的菜品和记住您选择的语言。上述信息不会提供给任何第三方。</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-stone-900 mb-1">3. 预订信息隐私保护</h4>
+                    <p>您在预订表单中填写的资料（姓名、电话、日期、时间及用餐人数）仅用于餐厅安排与确认您的餐桌预订，绝不用于商业推广或分享给第三方。</p>
+                </div>
+            `
+        };
+
+        function openLegalModal() {
+            const contentEl = document.getElementById('legal-modal-content');
+            if (contentEl) {
+                contentEl.innerHTML = LEGAL_TEXTS[currentLang] || LEGAL_TEXTS.es;
+            }
+            document.getElementById('legal-modal').classList.remove('hidden');
+        }
+
+        function closeLegalModal() {
+            document.getElementById('legal-modal').classList.add('hidden');
+        }
+
+        function openNavMenu() {
+            const menu = document.getElementById('fullscreen-nav-menu');
+            if (!menu || !menu.classList.contains('hidden')) return;
+            
+            menu.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+            
+            // Añadir un estado virtual al historial para interceptar el botón "Atrás"
+            history.pushState({ view: currentView, menuOpen: true }, '', window.location.hash || `#${currentView}`);
+        }
+
+        function closeNavMenu(fromPopstate = false) {
+            const menu = document.getElementById('fullscreen-nav-menu');
+            if (!menu || menu.classList.contains('hidden')) return;
+            
+            menu.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+            
+            // Si se cerró pulsando la "X" (y no con "Atrás"), retroceder el estado virtual del historial
+            if (!fromPopstate && history.state?.menuOpen) {
+                history.back();
+            }
+        }
+
+        function navigateFromMenu(view) {
+            const menu = document.getElementById('fullscreen-nav-menu');
+            if (menu) {
+                menu.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            }
+            
+            // Reemplazar el estado del menú por la nueva vista sin salir de la web
+            if (history.state?.menuOpen) {
+                history.replaceState({ view: view }, '', `#${view}`);
+                navigateTo(view, false);
+            } else {
+                navigateTo(view, true);
+            }
+        }
+
+        
+        let activeSlide = 0;
+
+        function rotateHeroSlides() {
+            if (currentView !== 'home') return;
+            const slides = document.querySelectorAll('.hero-slide');
+            if (slides.length < 2) return;
+
+            slides[activeSlide].classList.remove('opacity-100');
+            slides[activeSlide].classList.add('opacity-0', 'pointer-events-none');
+
+            activeSlide = (activeSlide + 1) % slides.length;
+
+            slides[activeSlide].classList.remove('opacity-0', 'pointer-events-none');
+            slides[activeSlide].classList.add('opacity-100');
+        }
+
+        setInterval(rotateHeroSlides, 6000);
 
     </script>
 </body>
