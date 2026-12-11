@@ -138,6 +138,9 @@
             animation: kenburns 16s ease-in-out infinite alternate;
             will-change: transform;
         }
+        html {
+            scrollbar-gutter: stable;
+        }
     </style>
 </head>
 <body class="bg-wuwei-paper text-wuwei-ink font-sans antialiased selection:bg-wuwei-red selection:text-white min-h-screen flex flex-col">
@@ -262,9 +265,9 @@
                     </div>
                 </div> 
 
-            <div class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+            <div class="max-w-5xl mx-auto py-6 space-y-6">
                 <!-- 3. Teléfono, Dirección clicable a Google Maps y Cuadro con Mapa incrustado -->
-                <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-xs space-y-5">
+                <div class="bg-white border border-stone-200 p-5 sm:p-6 shadow-xs space-y-5">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <!-- Teléfono -->
                         <a href="tel:+34690284370" class="flex items-start gap-3.5 p-4 rounded-xl bg-stone-50 hover:bg-stone-100 border border-stone-200/80 transition-colors group">
@@ -598,9 +601,9 @@
     </main>
 
     <!-- =====================================================================
-        DESPLEGABLE DE PANTALLA COMPLETA
+        DESPLEGABLE DE PANTALLA COMPLETA (BOTÓN HAMBURGUESA)
     ====================================================================== -->
-    <div id="fullscreen-nav-menu" class="hidden fixed inset-0 z-50 bg-wuwei-red/95 backdrop-blur-md text-white flex flex-col justify-between p-6 transition-opacity duration-200">
+    <div id="fullscreen-nav-menu" class="fixed inset-0 z-50 bg-wuwei-red/80 backdrop-blur-md text-white flex flex-col justify-between p-6 opacity-0 pointer-events-none transition-opacity duration-300 ease-out">
         <!-- Cabecera superior del menú con botón cerrar (X) -->
         <div class="max-w-5xl w-full mx-auto flex items-center justify-between h-12">
             <span class="font-serif font-bold text-xl tracking-wide text-white">五味 WUWEI</span>
@@ -612,7 +615,7 @@
         </div>
 
         <!-- Enlaces principales centrados (Carta, Para llevar, Reservar) -->
-        <nav class="max-w-md w-full mx-auto flex flex-col divide-y divide-white/15 my-auto">
+        <nav id="fullscreen-nav-content" class="max-w-md w-full mx-auto flex flex-col divide-y divide-white/15 my-auto translate-y-4 transition-transform duration-300 ease-out">
             <button type="button" onclick="navigateFromMenu('carta')" class="group w-full flex items-center justify-between py-5 px-2 text-left transition-all active:scale-[0.99]">
                 <div class="flex items-center gap-4">
                     <svg class="w-6 h-6 text-white/90 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
@@ -2600,13 +2603,19 @@
         
         // 2. Detectar cuando el usuario pulsa el botón "Atrás" o "Adelante" del móvil/navegador
         window.addEventListener('popstate', (event) => {
-            const menu = document.getElementById('fullscreen-nav-menu');
-            // Si el desplegable está abierto al pulsar "Atrás", solo cerrarlo sin navegar fuera
-            if (menu && !menu.classList.contains('hidden')) {
+            // 1. Si venimos de pulsar la cruz (X), ignorar este popstate para no recargar la vista ni mover el scroll
+            if (closingMenuFromButton) {
+                closingMenuFromButton = false;
+                return;
+            }
+
+            // 2. Si el usuario pulsó el botón físico "Atrás" del móvil con el menú abierto, cerrarlo sin mover el scroll
+            if (isNavMenuOpen()) {
                 closeNavMenu(true);
                 return;
             }
 
+            // 3. Navegación normal entre vistas
             const viewFromHash = window.location.hash.replace('#', '') || 'home';
             navigateTo(viewFromHash, false);
         });
@@ -2830,38 +2839,49 @@
             document.getElementById('legal-modal').classList.add('hidden');
         }
 
+        function isNavMenuOpen() {
+            const menu = document.getElementById('fullscreen-nav-menu');
+            return menu && !menu.classList.contains('pointer-events-none');
+        }
+
         function openNavMenu() {
             const menu = document.getElementById('fullscreen-nav-menu');
-            if (!menu || !menu.classList.contains('hidden')) return;
-            
-            menu.classList.remove('hidden');
+            const content = document.getElementById('fullscreen-nav-content');
+            if (!menu || isNavMenuOpen()) return;
+
+            menu.classList.remove('opacity-0', 'pointer-events-none');
+            if (content) content.classList.remove('translate-y-4');
             document.body.classList.add('overflow-hidden');
-            
-            // Añadir un estado virtual al historial para interceptar el botón "Atrás"
+
             history.pushState({ view: currentView, menuOpen: true }, '', window.location.hash || `#${currentView}`);
         }
 
+        let closingMenuFromButton = false;
+
         function closeNavMenu(fromPopstate = false) {
             const menu = document.getElementById('fullscreen-nav-menu');
-            if (!menu || menu.classList.contains('hidden')) return;
-            
-            menu.classList.add('hidden');
+            const content = document.getElementById('fullscreen-nav-content');
+            if (!menu || !isNavMenuOpen()) return;
+
+            menu.classList.add('opacity-0', 'pointer-events-none');
+            if (content) content.classList.add('translate-y-4');
             document.body.classList.remove('overflow-hidden');
-            
-            // Si se cerró pulsando la "X" (y no con "Atrás"), retroceder el estado virtual del historial
+
             if (!fromPopstate && history.state?.menuOpen) {
+                closingMenuFromButton = true;
                 history.back();
             }
         }
 
         function navigateFromMenu(view) {
             const menu = document.getElementById('fullscreen-nav-menu');
+            const content = document.getElementById('fullscreen-nav-content');
             if (menu) {
-                menu.classList.add('hidden');
+                menu.classList.add('opacity-0', 'pointer-events-none');
+                if (content) content.classList.add('translate-y-4');
                 document.body.classList.remove('overflow-hidden');
             }
-            
-            // Reemplazar el estado del menú por la nueva vista sin salir de la web
+
             if (history.state?.menuOpen) {
                 history.replaceState({ view: view }, '', `#${view}`);
                 navigateTo(view, false);
@@ -2869,8 +2889,7 @@
                 navigateTo(view, true);
             }
         }
-
-        
+    
         let activeSlide = 0;
 
         function rotateHeroSlides() {
