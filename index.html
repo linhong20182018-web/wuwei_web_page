@@ -65,10 +65,7 @@
     </script>
 
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+
     <script>
         tailwind.config = {
             theme: {
@@ -92,6 +89,72 @@
         }
     </script>
     <style>
+        /* Fuentes de caracteres */
+        @font-face {
+            font-family: 'Plus Jakarta Sans';
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+            src: url('fonts/plus-jakarta-sans-v8-latin-regular.woff2') format('woff2');
+        }
+
+        @font-face {
+            font-family: 'Plus Jakarta Sans';
+            font-style: normal;
+            font-weight: 500;
+            font-display: swap;
+            src: url('fonts/plus-jakarta-sans-v8-latin-500.woff2') format('woff2');
+        }
+
+        @font-face {
+            font-family: 'Plus Jakarta Sans';
+            font-style: normal;
+            font-weight: 500;
+            font-display: swap;
+            src: url('fonts/plus-jakarta-sans-v8-latin-500.woff2') format('woff2');
+        }
+
+        @font-face {
+            font-family: 'Plus Jakarta Sans';
+            font-style: normal;
+            font-weight: 600;
+            font-display: swap;
+            src: url('fonts/plus-jakarta-sans-600.woff2') format('woff2');
+        }
+
+        @font-face {
+            font-family: 'Plus Jakarta Sans';
+            font-style: normal;
+            font-weight: 700;
+            font-display: swap;
+            src: url('fonts/plus-jakarta-sans-700.woff2') format('woff2');
+        }
+
+        @font-face {
+            font-family: 'Noto Serif SC';
+            font-style: normal;
+            font-weight: 500;
+            font-display: swap;
+            src: url('fonts/noto-serif-sc-500.woff2') format('woff2');
+        }
+
+        @font-face {
+            font-family: 'Noto Serif SC';
+            font-style: normal;
+            font-weight: 700;
+            font-display: swap;
+            src: url('fonts/noto-serif-sc-700.woff2') format('woff2');
+        }
+
+        /* Usado para que windows muestre la bandera*/
+        @font-face {
+            font-family: 'Noto Color Emoji';
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+            src: url('fonts/noto-color-emoji-flags.woff2') format('woff2');
+        }
+
         /* Ocultar barra de desplazamiento manteniendo funcionalidad */
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
